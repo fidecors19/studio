@@ -1,10 +1,10 @@
 {
   "placeholderImages": [
     {
-      "id": "map-guatemala-city-satellite",
-      "description": "A satellite view map of a fictional city.",
-      "imageUrl": "https://images.unsplash.com/photo-1573511237519-a55cf4d46144?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjaXR5JTIwbWFwJTIwc2F0ZWxsaXRlfGVufDB8fHx8MTc2NjYwMTMyMXww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "city map satellite"
+      "id": "map-guatemala-city-street",
+      "description": "A street map view of Guatemala City's center.",
+      "imageUrl": "https://images.unsplash.com/photo-1628493427182-3d5f4705a6f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxndWF0ZW1hbGElMjBjaXR5JTIwbWFwfGVufDB8fHx8MTc2NjYxNzM1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "guatemala city map"
     },
     {
       "id": "bike-city",
@@ -45,7 +45,7 @@
     {
       "id": "bike-tandem",
       "description": "A fun tandem bike for two.",
-      "imageUrl": "https://images.unsplash.com/photo-1704902629374-8e8c366e474f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0YW5kZW0lMjBiaWtlfGVufDB8fHx8MTc2NjYwMTA0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1704902629374-8e8c366e474f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0YW5kZW0lMjBiaWtlfGVufDB8fHx8MTc2NjYwMTA0Mnww&ixlibrb-4.1.0&q=80&w=1080",
       "imageHint": "tandem bike"
     }
   ]
