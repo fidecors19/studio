@@ -5,21 +5,15 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Bike as BikeIcon } from "lucide-react";
 import type { Bike } from "@/lib/data";
-import { useDoc, useFirestore, useMemoFirebase } from "@/firebase";
-import { doc } from "firebase/firestore";
 
 interface ActiveRentalProps {
     onEndRental: () => void;
-    bikeId: string | null;
+    rentedBike: Bike | null;
 }
 
-export function ActiveRental({ onEndRental, bikeId }: ActiveRentalProps) {
+export function ActiveRental({ onEndRental, rentedBike }: ActiveRentalProps) {
   const [duration, setDuration] = useState(0); 
   const [cost, setCost] = useState(0);
-
-  const firestore = useFirestore();
-  const bikeRef = useMemoFirebase(() => bikeId ? doc(firestore, "bicycles", bikeId) : null, [firestore, bikeId]);
-  const { data: rentedBike, isLoading } = useDoc<Bike>(bikeRef);
 
   useEffect(() => {
     const interval = setInterval(() => {

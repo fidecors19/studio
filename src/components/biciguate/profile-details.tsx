@@ -23,7 +23,6 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { useUser } from '@/firebase';
 
 // Dummy data, replace with Firestore data
 const paymentMethods = [
@@ -34,7 +33,7 @@ const paymentMethods = [
 
 
 export function ProfileDetails() {
-  const { user } = useUser();
+  const user = null; // Placeholder since auth is removed
 
   return (
     <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">

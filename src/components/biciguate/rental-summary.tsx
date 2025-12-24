@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
@@ -31,9 +31,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { Bike } from "@/lib/data";
-import { useDoc, useFirestore, useMemoFirebase } from "@/firebase";
-import { doc } from "firebase/firestore";
+import { bikes, type Bike } from "@/lib/data";
 
 
 const rentalOptions = [
@@ -52,10 +50,18 @@ export function RentalSummary({ bikeId }: RentalSummaryProps) {
   const [paymentMethod, setPaymentMethod] = useState("industrial");
   const [duration, setDuration] = useState(60); // Default to 1 hour (60 minutes)
 
-  const firestore = useFirestore();
-  const bikeRef = useMemoFirebase(() => bikeId ? doc(firestore, "bicycles", bikeId) : null, [firestore, bikeId]);
-  const { data: selectedBike, isLoading } = useDoc<Bike>(bikeRef);
+  const selectedBike = bikes.find((bike) => bike.id === bikeId);
 
+
+  if (!selectedBike) {
+    return (
+        <div className="flex flex-col items-center justify-center h-screen text-center">
+            <h2 className="text-2xl font-bold mb-4">Bicicleta no encontrada</h2>
+            <p className="mb-4">No pudimos encontrar los detalles para esta bicicleta.</p>
+            <Button onClick={() => router.push('/')}>Volver al Inicio</Button>
+        </div>
+    )
+  }
 
   const pricePerHour = selectedBike?.pricePerHour || 0;
   const tarifaBase = (pricePerHour / 60) * duration;
@@ -65,15 +71,11 @@ export function RentalSummary({ bikeId }: RentalSummaryProps) {
 
   const handleConfirm = () => {
     if (!bikeId) return;
-    router.push(`/?rental_active=true&duration=${duration}&bikeId=${bikeId}`);
+    router.push(`/?rental_active=true&bikeId=${bikeId}`);
   };
 
   const handleCancel = () => {
     router.back();
-  }
-
-  if (isLoading || !selectedBike) {
-    return <div className="container mx-auto py-8 px-4">Cargando resumen...</div>
   }
 
   return (
@@ -229,10 +231,10 @@ export function RentalSummary({ bikeId }: RentalSummaryProps) {
       <div className="p-4 space-y-2 sticky bottom-0 bg-gray-50 dark:bg-gray-900 border-t">
         <Button
           className="w-full"
-          disabled={(total > saldoBilletera && paymentMethod === 'bikeshare') || isLoading}
+          disabled={(total > saldoBilletera && paymentMethod === 'bikeshare')}
           onClick={handleConfirm}
         >
-          {isLoading ? 'Cargando...' : 'Confirmar y Reservar'}
+          Confirmar y Reservar
         </Button>
         <Button variant="outline" className="w-full" onClick={handleCancel}>
           Cancelar

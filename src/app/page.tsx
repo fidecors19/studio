@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from 'next/navigation';
 import type { Bike } from "@/lib/data";
+import { bikes } from "@/lib/data";
 import { BikeSelector } from "@/components/biciguate/bike-selector";
 import { QuickActions } from "@/components/biciguate/quick-actions";
 import { ActiveRental } from "@/components/biciguate/active-rental";
@@ -21,10 +22,9 @@ export default function Home() {
 
   useEffect(() => {
     const rentalActiveParam = searchParams.get('rental_active');
-    const durationParam = searchParams.get('duration');
     const bikeIdParam = searchParams.get('bikeId');
 
-    if (rentalActiveParam === 'true' && durationParam && bikeIdParam) {
+    if (rentalActiveParam === 'true' && bikeIdParam) {
       setIsRentalActive(true);
       setRentalDuration(0); // Start timer from 0
       setRentalBikeId(bikeIdParam);
@@ -46,11 +46,13 @@ export default function Home() {
     setRentalBikeId(null);
   }
 
+  const activeBike = rentalBikeId ? bikes.find(b => b.id === rentalBikeId) : null;
+
   return (
     <div className="flex flex-col gap-8">
       <div className="container mx-auto px-4 space-y-8 mt-8">
-        {isRentalActive ? (
-            <ActiveRental onEndRental={handleEndRental} bikeId={rentalBikeId} />
+        {isRentalActive && activeBike ? (
+            <ActiveRental onEndRental={handleEndRental} rentedBike={activeBike} />
         ) : (
             <QuickActions />
         )}

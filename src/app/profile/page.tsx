@@ -1,5 +1,4 @@
 import { ProfileDetails } from "@/components/biciguate/profile-details";
-import { UploadDataCard } from "@/components/biciguate/upload-data-card";
 
 export default function ProfilePage() {
   return (
@@ -10,7 +9,6 @@ export default function ProfilePage() {
         </h1>
         <ProfileDetails />
       </div>
-      <UploadDataCard />
     </div>
   );
 }
