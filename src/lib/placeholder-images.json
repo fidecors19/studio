@@ -1,3 +1,40 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "map-guatemala-city",
+      "description": "An illustrative map of Guatemala City with rental points marked.",
+      "imageUrl": "https://images.unsplash.com/photo-1734310417543-9d7565f1d244?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxndWF0ZW1hbGElMjBjaXR5JTIwbWFwfGVufDB8fHx8MTc2NjYwMDA0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "guatemala city map"
+    },
+    {
+      "id": "bike-city",
+      "description": "A modern city bike, perfect for urban commuting.",
+      "imageUrl": "https://images.unsplash.com/photo-1631798266508-34b3cdcb6509?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxjaXR5JTIwYmlrZXxlbnwwfHx8fDE3NjY1MTk1MzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city bike"
+    },
+    {
+      "id": "bike-mountain",
+      "description": "A rugged mountain bike, built for tough trails.",
+      "imageUrl": "https://images.unsplash.com/photo-1621122940876-2b3be129159c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxtb3VudGFpbiUyMGJpa2V8ZW58MHx8fHwxNzY2NTE5NTM1fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "mountain bike"
+    },
+    {
+      "id": "bike-electric",
+      "description": "An electric bike for an effortless and speedy ride.",
+      "imageUrl": "https://images.unsplash.com/photo-1621576912675-f62566f2ebc5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxlbGVjdHJpYyUyMGJpa2V8ZW58MHx8fHwxNzY2NTE5NTM0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "electric bike"
+    },
+    {
+      "id": "bike-cruiser",
+      "description": "A comfortable cruiser bike for leisurely rides.",
+      "imageUrl": "https://images.unsplash.com/photo-1648300118596-cbf8f52df254?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y3J1aXNlciUyMGJpa2V8ZW58MHx8fHwxNzY2NjAwMDQ3fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "cruiser bike"
+    },
+    {
+      "id": "user-avatar-1",
+      "description": "User avatar placeholder.",
+      "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY1MDkwNzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "person portrait"
+    }
+  ]
 }
