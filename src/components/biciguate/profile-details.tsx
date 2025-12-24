@@ -26,17 +26,15 @@ import { paymentMethods, user } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function ProfileDetails() {
-  const avatar = PlaceHolderImages.find((img) => img.id === user.avatarId);
 
   return (
     <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
       <div className="md:col-span-1">
         <Card className="shadow-lg">
           <CardHeader className="items-center text-center">
-            <Avatar className="w-24 h-24 mb-4">
-              {avatar && <AvatarImage src={avatar.imageUrl} alt={user.name} data-ai-hint={avatar.imageHint} />}
-              <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-            </Avatar>
+            <div className="flex h-24 w-24 items-center justify-center rounded-full bg-muted mb-4">
+                <User className="h-12 w-12 text-muted-foreground" />
+            </div>
             <CardTitle className="font-headline text-2xl">{user.name}</CardTitle>
             <CardDescription>Miembro desde {new Date(user.memberSince).toLocaleDateString()}</CardDescription>
           </CardHeader>

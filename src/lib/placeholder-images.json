@@ -1,10 +1,10 @@
 {
   "placeholderImages": [
     {
-      "id": "map-guatemala-city",
-      "description": "An illustrative map of Guatemala City with rental points marked.",
-      "imageUrl": "https://images.unsplash.com/photo-1734310417543-9d7565f1d244?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw1fHxndWF0ZW1hbGElMjBjaXR5JTIwbWFwfGVufDB8fHx8MTc2NjYwMDA0N3ww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "guatemala city map"
+      "id": "map-guatemala-city-satellite",
+      "description": "A satellite view map of Guatemala City.",
+      "imageUrl": "https://images.unsplash.com/photo-1599949162132-230a183d211c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxndWF0ZW1hbGElMjBjaXR5JTIwc2F0ZWxsaXRlJTIwbWFwfGVufDB8fHx8MTc2NjYxMDQwNnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "guatemala city satellite"
     },
     {
       "id": "bike-city",
@@ -25,22 +25,10 @@
       "imageHint": "electric bike"
     },
     {
-      "id": "bike-cruiser",
-      "description": "A comfortable cruiser bike for leisurely rides.",
-      "imageUrl": "https://images.unsplash.com/photo-1648300118596-cbf8f52df254?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxMHx8Y3J1aXNlciUyMGJpa2V8ZW58MHx8fHwxNzY2NjAwMDQ3fDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "cruiser bike"
-    },
-    {
       "id": "user-avatar-1",
       "description": "User avatar placeholder.",
       "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY1MDkwNzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
-    },
-    {
-      "id": "bike-urban-cruiser",
-      "description": "A stylish and comfortable urban cruiser bike.",
-      "imageUrl": "https://images.unsplash.com/photo-1755365267437-00c9f771f434?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx1cmJhbiUyMGNydWlzZXJ8ZW58MHx8fHwxNzY2NjAxMDQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "urban cruiser"
     },
     {
       "id": "bike-gravel",

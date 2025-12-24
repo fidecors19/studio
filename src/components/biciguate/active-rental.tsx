@@ -1,0 +1,63 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Card, CardContent } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Bike } from "lucide-react";
+
+interface ActiveRentalProps {
+    onEndRental: () => void;
+}
+
+export function ActiveRental({ onEndRental }: ActiveRentalProps) {
+  const [duration, setDuration] = useState(2723); // 45:23 in seconds
+  const [cost, setCost] = useState(18.75);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setDuration(prev => prev + 1);
+      // Rough cost calculation, 15 Q per hour for a standard bike.
+      // (duration in seconds / 3600 seconds/hr) * 15 Q/hr
+      setCost(((duration + 1) / 3600) * 15);
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, [duration]);
+
+  const formatTime = (totalSeconds: number) => {
+    const minutes = Math.floor(totalSeconds / 60);
+    const seconds = totalSeconds % 60;
+    return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+  };
+
+  return (
+    <Card className="bg-green-50 border-green-200 dark:bg-green-900/20 dark:border-green-800/50 shadow-lg">
+      <CardContent className="p-4 flex flex-col gap-4">
+        <div className="flex items-center gap-4">
+          <div className="bg-green-100 dark:bg-green-800/30 p-3 rounded-full">
+            <Bike className="h-6 w-6 text-green-600 dark:text-green-400" />
+          </div>
+          <div>
+            <p className="text-lg font-bold text-green-700 dark:text-green-300">Renta Activa</p>
+            <p className="text-sm text-muted-foreground">Bicicleta en uso</p>
+          </div>
+        </div>
+
+        <div className="flex justify-between items-end">
+            <div>
+                <p className="text-sm text-muted-foreground">Duración</p>
+                <p className="text-4xl font-bold tracking-tighter">{formatTime(duration)}</p>
+            </div>
+            <div className="text-right">
+                <p className="text-sm text-muted-foreground">Costo Actual</p>
+                <p className="text-2xl font-bold text-primary">Q{cost.toFixed(2)}</p>
+            </div>
+        </div>
+        
+        <Button size="lg" className="w-full bg-red-500 hover:bg-red-600 text-white" onClick={onEndRental}>
+            Finalizar Renta
+        </Button>
+      </CardContent>
+    </Card>
+  );
+}

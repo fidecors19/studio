@@ -19,7 +19,7 @@ const locations = [
 ];
 
 export function MapView() {
-  const mapImage = PlaceHolderImages.find((img) => img.id === "map-guatemala-city");
+  const mapImage = PlaceHolderImages.find((img) => img.id === "map-guatemala-city-satellite");
 
   return (
     <Card className="overflow-hidden shadow-lg">
