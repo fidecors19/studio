@@ -35,9 +35,10 @@ export function BikeSelector({ onBikeSelect, selectedBike }: BikeSelectorProps) 
                     <Card 
                         className={cn(
                             "overflow-hidden transition-all duration-300 w-full",
-                            selectedBike?.id === bike.id ? 'border-primary ring-2 ring-primary' : 'border-border'
+                            selectedBike?.id === bike.id ? 'border-primary ring-2 ring-primary' : 'border-border',
+                            !bike.available && 'opacity-60'
                         )}
-                        onClick={() => onBikeSelect(bike)}
+                        onClick={() => bike.available && onBikeSelect(bike)}
                     >
                         {image && (
                             <CardContent className="p-0 aspect-[4/3] relative">
@@ -54,7 +55,7 @@ export function BikeSelector({ onBikeSelect, selectedBike }: BikeSelectorProps) 
                         <div className="flex justify-between items-start">
                             <CardTitle className="font-headline text-xl">{bike.name}</CardTitle>
                             <Badge variant={bike.available ? "default" : "destructive"} className={cn(bike.available ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800' )}>
-                                {bike.available ? "Disponible" : "No disponible"}
+                                {bike.availabilityText ? bike.availabilityText : (bike.available ? "Disponible" : "No disponible")}
                             </Badge>
                         </div>
                         <CardDescription>{bike.description}</CardDescription>

@@ -3,31 +3,48 @@
 import { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Bike } from "lucide-react";
+import { Bike as BikeIcon } from "lucide-react";
+import { bikes, type Bike } from "@/lib/data";
 
 interface ActiveRentalProps {
     onEndRental: () => void;
+    bikeId: string | null;
 }
 
-export function ActiveRental({ onEndRental }: ActiveRentalProps) {
-  const [duration, setDuration] = useState(2723); // 45:23 in seconds
-  const [cost, setCost] = useState(18.75);
+export function ActiveRental({ onEndRental, bikeId }: ActiveRentalProps) {
+  const [duration, setDuration] = useState(0); 
+  const [cost, setCost] = useState(0);
+  const [rentedBike, setRentedBike] = useState<Bike | null>(null);
+
+  useEffect(() => {
+    if (bikeId) {
+        const foundBike = bikes.find(b => b.id === bikeId);
+        setRentedBike(foundBike || null);
+    }
+  }, [bikeId]);
 
   useEffect(() => {
     const interval = setInterval(() => {
       setDuration(prev => prev + 1);
-      // Rough cost calculation, 15 Q per hour for a standard bike.
-      // (duration in seconds / 3600 seconds/hr) * 15 Q/hr
-      setCost(((duration + 1) / 3600) * 15);
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [duration]);
+  }, []);
+
+  useEffect(() => {
+    if (rentedBike) {
+        // (duration in seconds / 3600 seconds/hr) * price_per_hour
+        const currentCost = (duration / 3600) * rentedBike.pricePerHour;
+        setCost(currentCost);
+    }
+  }, [duration, rentedBike]);
+
 
   const formatTime = (totalSeconds: number) => {
-    const minutes = Math.floor(totalSeconds / 60);
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
     const seconds = totalSeconds % 60;
-    return `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+    return `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
   };
 
   return (
@@ -35,11 +52,11 @@ export function ActiveRental({ onEndRental }: ActiveRentalProps) {
       <CardContent className="p-4 flex flex-col gap-4">
         <div className="flex items-center gap-4">
           <div className="bg-green-100 dark:bg-green-800/30 p-3 rounded-full">
-            <Bike className="h-6 w-6 text-green-600 dark:text-green-400" />
+            <BikeIcon className="h-6 w-6 text-green-600 dark:text-green-400" />
           </div>
           <div>
             <p className="text-lg font-bold text-green-700 dark:text-green-300">Renta Activa</p>
-            <p className="text-sm text-muted-foreground">Bicicleta en uso</p>
+            <p className="text-sm text-muted-foreground">{rentedBike?.name || 'Bicicleta'} en uso</p>
           </div>
         </div>
 

@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import {
   AlertTriangle,
   Banknote,
@@ -33,11 +34,6 @@ import {
 import { bikes } from "@/lib/data";
 
 
-// Assuming a standard bike is selected by default for price calculation
-const selectedBike = bikes.find(b => b.type === 'standard') || bikes[0];
-const pricePerHour = selectedBike.pricePerHour;
-
-
 const rentalOptions = [
   { value: 30, label: "30 minutos" },
   { value: 60, label: "1 hora" },
@@ -45,19 +41,37 @@ const rentalOptions = [
   { value: 180, label: "3 horas" },
 ];
 
-export function RentalSummary() {
+interface RentalSummaryProps {
+    bikeId: string | null;
+}
+
+export function RentalSummary({ bikeId }: RentalSummaryProps) {
+  const router = useRouter();
   const [paymentMethod, setPaymentMethod] = useState("industrial");
   const [duration, setDuration] = useState(60); // Default to 1 hour (60 minutes)
 
+  const selectedBike = useMemo(() => {
+    return bikes.find(b => b.id === bikeId) || bikes[0];
+  }, [bikeId]);
+
+  const pricePerHour = selectedBike.pricePerHour;
   const tarifaBase = (pricePerHour / 60) * duration;
   const impuestos = tarifaBase * 0.12;
   const total = tarifaBase + impuestos;
   const saldoBilletera = 35.5;
 
+  const handleConfirm = () => {
+    router.push(`/?rental_active=true&duration=${duration}&bikeId=${bikeId}`);
+  };
+
+  const handleCancel = () => {
+    router.back();
+  }
+
   return (
     <div className="max-w-md mx-auto bg-gray-50 dark:bg-gray-900">
       <div className="flex items-center justify-between p-4 border-b">
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" onClick={handleCancel}>
           <X className="h-6 w-6" />
         </Button>
         <h1 className="text-xl font-semibold">Confirmar Reserva</h1>
@@ -96,10 +110,11 @@ export function RentalSummary() {
         <Card>
           <CardHeader>
             <CardTitle>Desglose de Tarifa</CardTitle>
+            <CardDescription>Bicicleta: {selectedBike.name}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="flex justify-between">
-              <span>Tarifa Base</span>
+              <span>Tarifa Base ({duration} min)</span>
               <span>Q {tarifaBase.toFixed(2)}</span>
             </div>
             <div className="flex justify-between">
@@ -207,10 +222,11 @@ export function RentalSummary() {
         <Button
           className="w-full"
           disabled={total > saldoBilletera && paymentMethod === 'bikeshare'}
+          onClick={handleConfirm}
         >
           Confirmar y Reservar
         </Button>
-        <Button variant="outline" className="w-full">
+        <Button variant="outline" className="w-full" onClick={handleCancel}>
           Cancelar
         </Button>
       </div>

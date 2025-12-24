@@ -6,6 +6,7 @@ export interface Bike {
   imageId: string;
   available: boolean;
   type: 'standard' | 'electric';
+  availabilityText?: string;
 }
 
 export interface Rental {
@@ -43,6 +44,7 @@ export const bikes: Bike[] = [
     imageId: "bike-electric",
     available: false,
     type: 'electric',
+    availabilityText: 'Próximamente'
   },
   {
     id: "bike-6",
