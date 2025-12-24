@@ -35,11 +35,11 @@ import { bikes, type Bike } from "@/lib/data";
 
 
 const rentalOptions = [
-  { value: 30, label: "30 minutos" },
-  { value: 60, label: "1 hora" },
-  { value: 120, label: "2 horas" },
-  { value: 180, label: "3 horas" },
-];
+    { value: 30, label: "30 minutos" },
+    { value: 60, label: "1 hora" },
+    { value: 120, label: "2 horas" },
+    { value: 180, label: "3 horas" },
+  ];
 
 interface RentalSummaryProps {
     bikeId: string | null;
@@ -48,7 +48,7 @@ interface RentalSummaryProps {
 export function RentalSummary({ bikeId }: RentalSummaryProps) {
   const router = useRouter();
   const [paymentMethod, setPaymentMethod] = useState("industrial");
-  const [duration, setDuration] = useState(60); // Default to 1 hour (60 minutes)
+  const [duration, setDuration] = useState(60);
 
   const selectedBike = bikes.find((bike) => bike.id === bikeId);
 
@@ -64,7 +64,9 @@ export function RentalSummary({ bikeId }: RentalSummaryProps) {
   }
 
   const pricePerHour = selectedBike?.pricePerHour || 0;
-  const total = (pricePerHour / 60) * duration;
+  const subtotal = (pricePerHour / 60) * duration;
+  const iva = subtotal * 0.12;
+  const total = subtotal + iva;
   const saldoBilletera = 35.5;
 
   const handleConfirm = () => {
@@ -123,7 +125,11 @@ export function RentalSummary({ bikeId }: RentalSummaryProps) {
           <CardContent className="space-y-3">
             <div className="flex justify-between text-muted-foreground">
               <span>Tarifa para {duration} minutos</span>
-              <span>Q {total.toFixed(2)}</span>
+              <span>Q {subtotal.toFixed(2)}</span>
+            </div>
+            <div className="flex justify-between text-muted-foreground">
+              <span>IVA (12%)</span>
+              <span>Q {iva.toFixed(2)}</span>
             </div>
             <Separator />
             <div className="flex justify-between items-center text-xl font-bold">
