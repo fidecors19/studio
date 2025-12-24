@@ -18,7 +18,6 @@ export interface Rental {
 }
 
 // This data is now managed in Firestore. 
-// You can remove this array or keep it for reference.
 export const bikes: Bike[] = [];
 
 export const rentalHistory: Rental[] = [
@@ -51,16 +50,3 @@ export const rentalHistory: Rental[] = [
     cost: 11.25,
   },
 ];
-
-export const user = {
-    name: 'Ana García',
-    email: 'ana.garcia@example.com',
-    memberSince: '2023-01-15',
-    avatarId: 'user-avatar-1'
-}
-
-export const paymentMethods = [
-    { id: 'pm-1', type: 'Visa', last4: '4242', default: true },
-    { id: 'pm-2', type: 'Mastercard', last4: '5555', default: false },
-    { id: 'pm-3', type: 'Saldo App', last4: 'Q50.00', default: false }
-]
