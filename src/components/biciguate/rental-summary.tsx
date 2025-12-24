@@ -1,96 +1,172 @@
 "use client";
 
-import { useState, useMemo } from "react";
-import { Bike, DollarSign, Map } from "lucide-react";
+import { useState } from "react";
+import {
+  AlertTriangle,
+  Banknote,
+  Building,
+  Info,
+  Wallet,
+  X,
+} from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
-import { useToast } from "@/hooks/use-toast";
-import type { Bike as BikeType } from "@/lib/data";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
+import { Separator } from "@/components/ui/separator";
 
-interface RentalSummaryProps {
-  selectedBike: BikeType | null;
-}
-
-export function RentalSummary({ selectedBike }: RentalSummaryProps) {
-  const [distance, setDistance] = useState<number>(5);
-  const { toast } = useToast();
-
-  const totalCost = useMemo(() => {
-    if (!selectedBike) return 0;
-    return distance * selectedBike.pricePerKm;
-  }, [selectedBike, distance]);
-
-  const handleRent = () => {
-    if (!selectedBike) {
-      toast({
-        title: "Error",
-        description: "Por favor, selecciona una bicicleta primero.",
-        variant: "destructive",
-      });
-      return;
-    }
-    toast({
-      title: "¡Alquiler Exitoso!",
-      description: `Has alquilado la ${selectedBike.name} por ${distance} km. Costo total: Q${totalCost.toFixed(2)}.`,
-    });
-  };
+export function RentalSummary() {
+  const [paymentMethod, setPaymentMethod] = useState("industrial");
+  const tarifaBase = 15.0;
+  const cargoDistancia = 25.0;
+  const impuestos = 4.8;
+  const total = tarifaBase + cargoDistancia + impuestos;
+  const saldoBilletera = 35.5;
 
   return (
-    <Card className="shadow-lg">
-      <CardHeader>
-        <CardTitle className="font-headline">Resumen de Alquiler</CardTitle>
-        <CardDescription>Calcula el costo de tu viaje.</CardDescription>
-      </CardHeader>
-      <CardContent className="space-y-6">
-        {selectedBike ? (
-          <div className="flex items-center gap-4 p-4 rounded-lg bg-muted">
-            <Bike className="h-6 w-6 text-primary" />
-            <div>
-              <p className="font-semibold">{selectedBike.name}</p>
-              <p className="text-sm text-muted-foreground">Q{selectedBike.pricePerKm.toFixed(2)} por kilómetro</p>
-            </div>
-          </div>
-        ) : (
-          <div className="text-center text-muted-foreground py-4">
-            Selecciona una bicicleta para empezar
-          </div>
-        )}
-        <div className="space-y-2">
-          <Label htmlFor="distance">Distancia estimada (km)</Label>
-          <div className="flex items-center gap-2">
-            <Map className="h-5 w-5 text-muted-foreground" />
-            <Input
-              id="distance"
-              type="number"
-              value={distance}
-              onChange={(e) => setDistance(Number(e.target.value))}
-              min="1"
-              disabled={!selectedBike}
-            />
-          </div>
-        </div>
-        <div className="space-y-2">
-            <p className="text-sm font-medium">Costo Total Estimado</p>
-             <div className="flex items-center gap-2">
-                <DollarSign className="h-5 w-5 text-muted-foreground" />
-                <p className="text-2xl font-bold text-primary">
-                    Q{totalCost.toFixed(2)}
-                </p>
-             </div>
-        </div>
-      </CardContent>
-      <CardFooter>
-        <Button
-          className="w-full bg-accent text-accent-foreground hover:bg-accent/90"
-          disabled={!selectedBike}
-          onClick={handleRent}
-        >
-          Alquilar Ahora
+    <div className="max-w-md mx-auto bg-gray-50 dark:bg-gray-900">
+      <div className="flex items-center justify-between p-4 border-b">
+        <Button variant="ghost" size="icon">
+          <X className="h-6 w-6" />
         </Button>
-      </CardFooter>
-    </Card>
+        <h1 className="text-xl font-semibold">Confirmar Reserva</h1>
+        <div className="w-10"></div>
+      </div>
+
+      <div className="p-4 space-y-6">
+        <Card>
+          <CardHeader>
+            <CardTitle>Desglose de Tarifa</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-3">
+            <div className="flex justify-between">
+              <span>Tarifa Base</span>
+              <span>Q {tarifaBase.toFixed(2)}</span>
+            </div>
+            <div className="flex justify-between">
+              <span>Cargo por Distancia Estimada</span>
+              <span>Q {cargoDistancia.toFixed(2)}</span>
+            </div>
+            <div className="flex justify-between">
+              <span>Impuestos (IVA 12%)</span>
+              <span>Q {impuestos.toFixed(2)}</span>
+            </div>
+            <Separator />
+            <div className="flex justify-between items-center text-xl font-bold">
+              <span>Total</span>
+              <span className="text-primary">Q {total.toFixed(2)}</span>
+            </div>
+          </CardContent>
+          <CardFooter className="bg-blue-50 dark:bg-blue-900/20 p-4 rounded-b-lg">
+            <div className="flex items-center gap-3 text-sm text-blue-800 dark:text-blue-300">
+              <Info className="h-5 w-5" />
+              <span>
+                El cargo final puede variar según la distancia real recorrida
+              </span>
+            </div>
+          </CardFooter>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>Método de Pago</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <RadioGroup
+              value={paymentMethod}
+              onValueChange={setPaymentMethod}
+              className="space-y-4"
+            >
+              <Label
+                htmlFor="industrial"
+                className={`flex items-center gap-4 p-4 border rounded-lg cursor-pointer ${
+                  paymentMethod === "industrial"
+                    ? "border-primary ring-2 ring-primary"
+                    : ""
+                }`}
+              >
+                <RadioGroupItem value="industrial" id="industrial" />
+                <Building className="h-6 w-6" />
+                <div>
+                  <p className="font-semibold">Banco Industrial</p>
+                  <p className="text-sm text-muted-foreground">
+                    Cuenta **** 4532
+                  </p>
+                </div>
+              </Label>
+              <Label
+                htmlFor="gyt"
+                className={`flex items-center gap-4 p-4 border rounded-lg cursor-pointer ${
+                  paymentMethod === "gyt"
+                    ? "border-primary ring-2 ring-primary"
+                    : ""
+                }`}
+              >
+                <RadioGroupItem value="gyt" id="gyt" />
+                <Building className="h-6 w-6" />
+                <div>
+                  <p className="font-semibold">Banco G&T Continental</p>
+                  <p className="text-sm text-muted-foreground">
+                    Cuenta **** 7891
+                  </p>
+                </div>
+              </Label>
+              <Label
+                htmlFor="bikeshare"
+                className={`flex flex-col p-4 border rounded-lg cursor-pointer ${
+                  paymentMethod === "bikeshare"
+                    ? "border-primary ring-2 ring-primary"
+                    : ""
+                }`}
+              >
+                <div className="flex items-center gap-4 w-full">
+                  <RadioGroupItem value="bikeshare" id="bikeshare" />
+                  <Banknote className="h-6 w-6" />
+                  <div className="flex-1">
+                    <p className="font-semibold">Billetera BikeShare</p>
+                    <p className="text-sm text-muted-foreground">
+                      Saldo disponible: Q {saldoBilletera.toFixed(2)}
+                    </p>
+                  </div>
+                </div>
+                {total > saldoBilletera && (
+                  <div className="flex items-center justify-between mt-3 pl-10">
+                    <div className="flex items-center gap-2 text-yellow-600">
+                      <AlertTriangle className="h-4 w-4" />
+                      <span className="text-sm font-semibold">
+                        Saldo insuficiente
+                      </span>
+                    </div>
+                    <Button variant="link" className="h-auto p-0">
+                      Recargar
+                    </Button>
+                  </div>
+                )}
+              </Label>
+            </RadioGroup>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="p-4 space-y-2 sticky bottom-0 bg-gray-50 dark:bg-gray-900 border-t">
+        <Button
+          className="w-full"
+          disabled={total > saldoBilletera && paymentMethod === 'bikeshare'}
+        >
+          Confirmar y Reservar
+        </Button>
+        <Button variant="outline" className="w-full">
+          Cancelar
+        </Button>
+      </div>
+    </div>
   );
 }

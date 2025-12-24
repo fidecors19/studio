@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import type { Bike } from "@/lib/data";
 import { BikeSelector } from "@/components/biciguate/bike-selector";
 import { QuickActions } from "@/components/biciguate/quick-actions";
 import { RecentTrips } from "@/components/biciguate/recent-trips";
 import { Button } from "@/components/ui/button";
-import { Bike as Bicycle } from "lucide-react";
+import { Bike as BikeIcon } from "lucide-react";
 
 export default function Home() {
   const [selectedBike, setSelectedBike] = useState<Bike | null>(null);
@@ -19,9 +20,11 @@ export default function Home() {
         <RecentTrips />
       </div>
       <div className="fixed bottom-24 right-6">
-        <Button size="lg" className="rounded-full h-16 w-32 shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground text-lg">
-          <Bicycle className="mr-2 h-6 w-6" />
-          Rentar
+        <Button size="lg" className="rounded-full h-16 w-32 shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground text-lg as-child">
+          <Link href="/rental-summary">
+            <BikeIcon className="mr-2 h-6 w-6" />
+            Rentar
+          </Link>
         </Button>
       </div>
     </div>
