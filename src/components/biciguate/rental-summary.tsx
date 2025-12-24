@@ -64,9 +64,11 @@ export function RentalSummary({ bikeId }: RentalSummaryProps) {
   }
 
   const pricePerHour = selectedBike?.pricePerHour || 0;
-  const subtotal = (pricePerHour / 60) * duration;
-  const iva = subtotal * 0.12;
-  const total = subtotal + iva;
+  
+  const total = (pricePerHour / 60) * duration;
+  const subtotal = total / 1.12;
+  const iva = total - subtotal;
+
   const saldoBilletera = 35.5;
 
   const handleConfirm = () => {
@@ -124,7 +126,7 @@ export function RentalSummary({ bikeId }: RentalSummaryProps) {
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="flex justify-between text-muted-foreground">
-              <span>Tarifa para {duration} minutos</span>
+              <span>Subtotal</span>
               <span>Q {subtotal.toFixed(2)}</span>
             </div>
             <div className="flex justify-between text-muted-foreground">
