@@ -31,7 +31,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { bikes } from "@/lib/data";
+import type { Bike } from "@/lib/data";
+import { useDoc, useFirestore, useMemoFirebase } from "@/firebase";
+import { doc } from "firebase/firestore";
 
 
 const rentalOptions = [
@@ -50,22 +52,28 @@ export function RentalSummary({ bikeId }: RentalSummaryProps) {
   const [paymentMethod, setPaymentMethod] = useState("industrial");
   const [duration, setDuration] = useState(60); // Default to 1 hour (60 minutes)
 
-  const selectedBike = useMemo(() => {
-    return bikes.find(b => b.id === bikeId) || bikes[0];
-  }, [bikeId]);
+  const firestore = useFirestore();
+  const bikeRef = useMemoFirebase(() => bikeId ? doc(firestore, "bicycles", bikeId) : null, [firestore, bikeId]);
+  const { data: selectedBike, isLoading } = useDoc<Bike>(bikeRef);
 
-  const pricePerHour = selectedBike.pricePerHour;
+
+  const pricePerHour = selectedBike?.pricePerHour || 0;
   const tarifaBase = (pricePerHour / 60) * duration;
   const impuestos = tarifaBase * 0.12;
   const total = tarifaBase + impuestos;
   const saldoBilletera = 35.5;
 
   const handleConfirm = () => {
+    if (!bikeId) return;
     router.push(`/?rental_active=true&duration=${duration}&bikeId=${bikeId}`);
   };
 
   const handleCancel = () => {
     router.back();
+  }
+
+  if (isLoading || !selectedBike) {
+    return <div className="container mx-auto py-8 px-4">Cargando resumen...</div>
   }
 
   return (
@@ -221,10 +229,10 @@ export function RentalSummary({ bikeId }: RentalSummaryProps) {
       <div className="p-4 space-y-2 sticky bottom-0 bg-gray-50 dark:bg-gray-900 border-t">
         <Button
           className="w-full"
-          disabled={total > saldoBilletera && paymentMethod === 'bikeshare'}
+          disabled={(total > saldoBilletera && paymentMethod === 'bikeshare') || isLoading}
           onClick={handleConfirm}
         >
-          Confirmar y Reservar
+          {isLoading ? 'Cargando...' : 'Confirmar y Reservar'}
         </Button>
         <Button variant="outline" className="w-full" onClick={handleCancel}>
           Cancelar

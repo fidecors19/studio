@@ -17,63 +17,9 @@ export interface Rental {
   cost: number;
 }
 
-export const bikes: Bike[] = [
-  {
-    id: "bike-1",
-    name: "Urbana Clásica",
-    description: "Perfecta para trayectos cortos en la ciudad.",
-    pricePerHour: 15,
-    imageId: "bike-city",
-    available: true,
-    type: 'standard',
-  },
-  {
-    id: "bike-2",
-    name: "Montañesa Extrema",
-    description: "Diseñada para los senderos más exigentes.",
-    pricePerHour: 15,
-    imageId: "bike-mountain",
-    available: true,
-    type: 'standard',
-  },
-  {
-    id: "bike-3",
-    name: "Eléctrica Veloz",
-    description: "Llega más lejos con menos esfuerzo.",
-    pricePerHour: 30,
-    imageId: "bike-electric",
-    available: false,
-    type: 'electric',
-    availabilityText: 'Próximamente'
-  },
-  {
-    id: "bike-6",
-    name: "Aventura Gravel",
-    description: "Explora caminos de asfalto y tierra con esta versátil bicicleta.",
-    pricePerHour: 20,
-    imageId: "bike-gravel",
-    available: true,
-    type: 'standard',
-  },
-  {
-    id: "bike-7",
-    name: "Plegable Compacta",
-    description: "La solución perfecta para combinar con transporte público.",
-    pricePerHour: 16,
-    imageId: "bike-folding",
-    available: true,
-    type: 'standard',
-  },
-  {
-    id: "bike-8",
-    name: "Tándem Dúo",
-    description: "Diversión por partida doble. ¡Ideal para paseos en pareja!",
-    pricePerHour: 25,
-    imageId: "bike-tandem",
-    available: false,
-    type: 'standard',
-  }
-];
+// This data is now managed in Firestore. 
+// You can remove this array or keep it for reference.
+export const bikes: Bike[] = [];
 
 export const rentalHistory: Rental[] = [
   {

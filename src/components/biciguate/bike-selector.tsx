@@ -8,9 +8,11 @@ import {
 } from "@/components/ui/carousel";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { bikes, type Bike } from "@/lib/data";
+import type { Bike } from "@/lib/data";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { cn } from "@/lib/utils";
+import { useCollection, useFirestore, useMemoFirebase } from "@/firebase";
+import { collection, query, orderBy } from "firebase/firestore";
 
 interface BikeSelectorProps {
     onBikeSelect: (bike: Bike) => void;
@@ -18,6 +20,23 @@ interface BikeSelectorProps {
 }
 
 export function BikeSelector({ onBikeSelect, selectedBike }: BikeSelectorProps) {
+  const firestore = useFirestore();
+  const bikesCollection = useMemoFirebase(
+    () => collection(firestore, "bicycles"),
+    [firestore]
+  );
+  const bikesQuery = useMemoFirebase(() => query(bikesCollection, orderBy('name')), [bikesCollection]);
+
+  const { data: bikes, isLoading } = useCollection<Bike>(bikesQuery);
+
+  if (isLoading) {
+    return (
+        <div className="container mx-auto px-4 py-8">
+            <h2 className="text-2xl font-bold mb-4 font-headline">Cargando modelos...</h2>
+        </div>
+    )
+  }
+
   return (
     <div className="py-8 bg-background">
         <div className="container mx-auto px-4">
@@ -25,7 +44,7 @@ export function BikeSelector({ onBikeSelect, selectedBike }: BikeSelectorProps) 
         </div>
         <Carousel opts={{ loop: false, align: "start" }} className="w-full">
         <CarouselContent className="-ml-2">
-            {bikes.map((bike, index) => {
+            {bikes?.map((bike, index) => {
             const image = PlaceHolderImages.find(
                 (img) => img.id === bike.imageId
             );

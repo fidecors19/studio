@@ -4,7 +4,9 @@ import { useEffect, useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Bike as BikeIcon } from "lucide-react";
-import { bikes, type Bike } from "@/lib/data";
+import type { Bike } from "@/lib/data";
+import { useDoc, useFirestore, useMemoFirebase } from "@/firebase";
+import { doc } from "firebase/firestore";
 
 interface ActiveRentalProps {
     onEndRental: () => void;
@@ -14,14 +16,10 @@ interface ActiveRentalProps {
 export function ActiveRental({ onEndRental, bikeId }: ActiveRentalProps) {
   const [duration, setDuration] = useState(0); 
   const [cost, setCost] = useState(0);
-  const [rentedBike, setRentedBike] = useState<Bike | null>(null);
 
-  useEffect(() => {
-    if (bikeId) {
-        const foundBike = bikes.find(b => b.id === bikeId);
-        setRentedBike(foundBike || null);
-    }
-  }, [bikeId]);
+  const firestore = useFirestore();
+  const bikeRef = useMemoFirebase(() => bikeId ? doc(firestore, "bicycles", bikeId) : null, [firestore, bikeId]);
+  const { data: rentedBike, isLoading } = useDoc<Bike>(bikeRef);
 
   useEffect(() => {
     const interval = setInterval(() => {
