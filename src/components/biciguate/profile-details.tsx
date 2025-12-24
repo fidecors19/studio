@@ -6,7 +6,6 @@ import {
   PlusCircle,
   User,
   Wallet,
-  Upload,
 } from 'lucide-react';
 import {
   Accordion,
@@ -24,10 +23,7 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { useUser, useFirestore } from '@/firebase';
-import { collection, doc, setDoc } from 'firebase/firestore';
-import { useToast } from '@/hooks/use-toast';
-import type { Bike } from '@/lib/data';
+import { useUser } from '@/firebase';
 
 // Dummy data, replace with Firestore data
 const paymentMethods = [
@@ -36,92 +32,9 @@ const paymentMethods = [
   { id: 'pm-3', type: 'Saldo App', last4: 'Q50.00', default: false },
 ];
 
-const bikesToSeed: Omit<Bike, 'id'>[] = [
-  {
-    name: 'Urbana Clásica',
-    description: 'Ideal para paseos por la ciudad con estilo y comodidad.',
-    pricePerHour: 15.0,
-    imageId: 'bike-city',
-    available: true,
-    type: 'standard',
-  },
-  {
-    name: 'Montañesa Extrema',
-    description: 'Conquista cualquier terreno con esta bicicleta de montaña.',
-    pricePerHour: 20.0,
-    imageId: 'bike-mountain',
-    available: true,
-    type: 'standard',
-  },
-  {
-    name: 'Eléctrica Veloz',
-    description: 'Llega más lejos sin esfuerzo. Asistencia eléctrica.',
-    pricePerHour: 30.0,
-    imageId: 'bike-electric',
-    available: false,
-    type: 'electric',
-    availabilityText: 'Próximamente',
-  },
-  {
-    name: 'Gravel Adventura',
-    description: 'Versátil para asfalto y caminos de tierra.',
-    pricePerHour: 22.0,
-    imageId: 'bike-gravel',
-    available: true,
-    type: 'standard',
-  },
-  {
-    name: 'Plegable Compacta',
-    description: 'Perfecta para combinar con transporte público.',
-    pricePerHour: 18.0,
-    imageId: 'bike-folding',
-    available: true,
-    type: 'standard',
-  },
-  {
-    name: 'Tándem Dúo',
-    description: 'La aventura es mejor de a dos. ¡Ideal para parejas!',
-    pricePerHour: 35.0,
-    imageId: 'bike-tandem',
-    available: false,
-    availabilityText: 'No disponible',
-    type: 'standard',
-  },
-];
 
 export function ProfileDetails() {
   const { user } = useUser();
-  const firestore = useFirestore();
-  const { toast } = useToast();
-
-  const handleSeedDatabase = async () => {
-    if (!firestore) return;
-
-    const bikesCollection = collection(firestore, 'bicycles');
-    let bikesSeeded = 0;
-
-    try {
-      for (const bike of bikesToSeed) {
-        // Use bike name to create a URL-friendly ID
-        const bikeId = bike.name.toLowerCase().replace(/\s+/g, '-');
-        const bikeRef = doc(bikesCollection, bikeId);
-        await setDoc(bikeRef, bike);
-        bikesSeeded++;
-      }
-      toast({
-        title: '¡Base de Datos Cargada!',
-        description: `Se agregaron ${bikesSeeded} bicicletas a Firestore.`,
-      });
-    } catch (error: any) {
-      console.error('Error seeding database:', error);
-      toast({
-        variant: 'destructive',
-        title: 'Error al cargar datos',
-        description:
-          error.message || 'Ocurrió un error al guardar las bicicletas.',
-      });
-    }
-  };
 
   return (
     <div className="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
@@ -152,21 +65,6 @@ export function ProfileDetails() {
                 <span>{user?.email || 'No disponible'}</span>
               </div>
             </div>
-          </CardContent>
-        </Card>
-        <Card className="shadow-lg mt-4">
-          <CardHeader>
-            <CardTitle>Cargar Datos</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground mb-4">
-              Haz clic aquí para cargar los datos iniciales de las bicicletas en
-              la base de datos.
-            </p>
-            <Button className="w-full" onClick={handleSeedDatabase}>
-              <Upload className="mr-2 h-4 w-4" />
-              Cargar Bicicletas
-            </Button>
           </CardContent>
         </Card>
       </div>
