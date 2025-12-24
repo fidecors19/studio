@@ -9,7 +9,25 @@ import { BikeSelector } from "@/components/biciguate/bike-selector";
 import { QuickActions } from "@/components/biciguate/quick-actions";
 import { ActiveRental } from "@/components/biciguate/active-rental";
 import { Button } from "@/components/ui/button";
-import { Bike as BikeIcon } from "lucide-react";
+import { Bike as BikeIcon, Megaphone } from "lucide-react";
+import { Card, CardContent } from "@/components/ui/card";
+
+function SponsorCard() {
+  return (
+    <Card className="bg-amber-50 border-amber-200 dark:bg-amber-900/20 dark:border-amber-800/50 shadow-md">
+      <CardContent className="p-4 flex items-center gap-4">
+        <div className="p-3 bg-amber-100 dark:bg-amber-800/30 rounded-lg">
+          <Megaphone className="h-6 w-6 text-amber-600 dark:text-amber-400" />
+        </div>
+        <div>
+          <p className="font-bold text-amber-700 dark:text-amber-300">¡Oferta de GuateBurger!</p>
+          <p className="text-sm text-muted-foreground">2x1 en hamburguesas grandes al llegar en BiciGuate. ¡Solo en GuateBurger!</p>
+        </div>
+      </CardContent>
+    </Card>
+  )
+}
+
 
 export default function Home() {
   const [selectedBike, setSelectedBike] = useState<Bike | null>(null);
@@ -56,6 +74,10 @@ export default function Home() {
         ) : (
             <QuickActions />
         )}
+      </div>
+
+      <div className="container mx-auto px-4">
+         <SponsorCard />
       </div>
 
       <BikeSelector onBikeSelect={setSelectedBike} selectedBike={selectedBike} />
