@@ -39,7 +39,7 @@
     {
       "id": "bike-folding",
       "description": "A compact folding bike for easy transport.",
-      "imageUrl": "https://images.unsplash.com/photo-1758467614434-48c8b31f0a43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmb2xkaW5nJTIwYmlrZXxlbnwwfHx8fDE3NjY2MDEwNDJ8MA&ixlib-rb-4.1.0&q=80&w=1080",
+      "imageUrl": "https://images.unsplash.com/photo-1758467614434-48c8b31f0a43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmb2xkaW5nJTIwYmlrZXxlbnwwfHx8fDE3NjY2MDEwNDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "folding bike"
     },
     {
