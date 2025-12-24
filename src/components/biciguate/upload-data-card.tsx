@@ -10,7 +10,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { bikes as initialBikes } from "@/lib/initial-data";
+import { initialBikes } from "@/lib/initial-data";
 import { collection } from "firebase/firestore";
 
 export function UploadDataCard() {
@@ -30,7 +30,9 @@ export function UploadDataCard() {
 
     try {
         for (const bike of initialBikes) {
-            await addDocumentNonBlocking(bikesCollection, bike);
+            // Firestore generates the ID, so we don't send it.
+            const { id, ...bikeData } = bike;
+            await addDocumentNonBlocking(bikesCollection, bikeData);
             uploadCount++;
         }
 
