@@ -64,9 +64,7 @@ export function RentalSummary({ bikeId }: RentalSummaryProps) {
   }
 
   const pricePerHour = selectedBike?.pricePerHour || 0;
-  const tarifaBase = (pricePerHour / 60) * duration;
-  const impuestos = tarifaBase * 0.12;
-  const total = tarifaBase + impuestos;
+  const total = (pricePerHour / 60) * duration;
   const saldoBilletera = 35.5;
 
   const handleConfirm = () => {
@@ -123,17 +121,13 @@ export function RentalSummary({ bikeId }: RentalSummaryProps) {
             <CardDescription>Bicicleta: {selectedBike.name}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3">
-            <div className="flex justify-between">
-              <span>Tarifa Base ({duration} min)</span>
-              <span>Q {tarifaBase.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Impuestos (IVA 12%)</span>
-              <span>Q {impuestos.toFixed(2)}</span>
+            <div className="flex justify-between text-muted-foreground">
+              <span>Tarifa para {duration} minutos</span>
+              <span>Q {total.toFixed(2)}</span>
             </div>
             <Separator />
             <div className="flex justify-between items-center text-xl font-bold">
-              <span>Total</span>
+              <span>Total a Pagar</span>
               <span className="text-primary">Q {total.toFixed(2)}</span>
             </div>
           </CardContent>
