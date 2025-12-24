@@ -6,6 +6,7 @@ import {
   Banknote,
   Building,
   Info,
+  Timer,
   Wallet,
   X,
 } from "lucide-react";
@@ -22,13 +23,35 @@ import {
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { Separator } from "@/components/ui/separator";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { bikes } from "@/lib/data";
+
+
+// Assuming a standard bike is selected by default for price calculation
+const selectedBike = bikes.find(b => b.type === 'standard') || bikes[0];
+const pricePerHour = selectedBike.pricePerHour;
+
+
+const rentalOptions = [
+  { value: 30, label: "30 minutos" },
+  { value: 60, label: "1 hora" },
+  { value: 120, label: "2 horas" },
+  { value: 180, label: "3 horas" },
+];
 
 export function RentalSummary() {
   const [paymentMethod, setPaymentMethod] = useState("industrial");
-  const tarifaBase = 15.0;
-  const cargoDistancia = 25.0;
-  const impuestos = 4.8;
-  const total = tarifaBase + cargoDistancia + impuestos;
+  const [duration, setDuration] = useState(60); // Default to 1 hour (60 minutes)
+
+  const tarifaBase = (pricePerHour / 60) * duration;
+  const impuestos = tarifaBase * 0.12;
+  const total = tarifaBase + impuestos;
   const saldoBilletera = 35.5;
 
   return (
@@ -42,6 +65,34 @@ export function RentalSummary() {
       </div>
 
       <div className="p-4 space-y-6">
+
+        <Card>
+            <CardHeader>
+                <CardTitle>Duración del Alquiler</CardTitle>
+            </CardHeader>
+            <CardContent>
+                <div className="flex items-center gap-4">
+                    <Timer className="h-6 w-6 text-primary" />
+                    <Select
+                        value={duration.toString()}
+                        onValueChange={(value) => setDuration(Number(value))}
+                    >
+                        <SelectTrigger className="w-full">
+                            <SelectValue placeholder="Seleccionar duración" />
+                        </SelectTrigger>
+                        <SelectContent>
+                            {rentalOptions.map(option => (
+                                <SelectItem key={option.value} value={option.value.toString()}>
+                                    {option.label}
+                                </SelectItem>
+                            ))}
+                        </SelectContent>
+                    </Select>
+                </div>
+            </CardContent>
+        </Card>
+
+
         <Card>
           <CardHeader>
             <CardTitle>Desglose de Tarifa</CardTitle>
@@ -50,10 +101,6 @@ export function RentalSummary() {
             <div className="flex justify-between">
               <span>Tarifa Base</span>
               <span>Q {tarifaBase.toFixed(2)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span>Cargo por Distancia Estimada</span>
-              <span>Q {cargoDistancia.toFixed(2)}</span>
             </div>
             <div className="flex justify-between">
               <span>Impuestos (IVA 12%)</span>
@@ -69,7 +116,7 @@ export function RentalSummary() {
             <div className="flex items-center gap-3 text-sm text-blue-800 dark:text-blue-300">
               <Info className="h-5 w-5" />
               <span>
-                El cargo final puede variar según la distancia real recorrida
+                El cargo final se basará en la duración real del alquiler.
               </span>
             </div>
           </CardFooter>

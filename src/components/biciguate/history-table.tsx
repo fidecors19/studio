@@ -24,7 +24,7 @@ export function HistoryTable({ rentals }: HistoryTableProps) {
           <TableRow>
             <TableHead className="w-[200px]">Bicicleta</TableHead>
             <TableHead>Fecha</TableHead>
-            <TableHead className="text-right">Distancia (km)</TableHead>
+            <TableHead className="text-right">Duración (min)</TableHead>
             <TableHead className="text-right">Costo (Q)</TableHead>
           </TableRow>
         </TableHeader>
@@ -33,7 +33,7 @@ export function HistoryTable({ rentals }: HistoryTableProps) {
             <TableRow key={rental.id}>
               <TableCell className="font-medium">{rental.bikeName}</TableCell>
               <TableCell>{new Date(rental.date).toLocaleDateString()}</TableCell>
-              <TableCell className="text-right">{rental.distance.toFixed(1)}</TableCell>
+              <TableCell className="text-right">{rental.duration}</TableCell>
               <TableCell className="text-right font-mono">
                 {rental.cost.toFixed(2)}
               </TableCell>

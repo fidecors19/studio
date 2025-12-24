@@ -2,16 +2,17 @@ export interface Bike {
   id: string;
   name: string;
   description: string;
-  pricePerKm: number;
+  pricePerHour: number;
   imageId: string;
   available: boolean;
+  type: 'standard' | 'electric';
 }
 
 export interface Rental {
   id: string;
   bikeName: string;
   date: string;
-  distance: number;
+  duration: number; // Duration in minutes
   cost: number;
 }
 
@@ -20,33 +21,37 @@ export const bikes: Bike[] = [
     id: "bike-1",
     name: "Urbana Clásica",
     description: "Perfecta para trayectos cortos en la ciudad.",
-    pricePerKm: 0.15,
+    pricePerHour: 15,
     imageId: "bike-city",
     available: true,
+    type: 'standard',
   },
   {
     id: "bike-2",
     name: "Montañesa Extrema",
     description: "Diseñada para los senderos más exigentes.",
-    pricePerKm: 0.25,
+    pricePerHour: 15,
     imageId: "bike-mountain",
     available: true,
+    type: 'standard',
   },
   {
     id: "bike-3",
     name: "Eléctrica Veloz",
     description: "Llega más lejos con menos esfuerzo.",
-    pricePerKm: 0.4,
+    pricePerHour: 30,
     imageId: "bike-electric",
     available: false,
+    type: 'electric',
   },
   {
     id: "bike-4",
     name: "Playera Relajada",
     description: "Disfruta de un paseo tranquilo por el parque.",
-    pricePerKm: 0.12,
+    pricePerHour: 15,
     imageId: "bike-cruiser",
     available: true,
+    type: 'standard',
   },
 ];
 
@@ -55,29 +60,29 @@ export const rentalHistory: Rental[] = [
     id: "rental-1",
     bikeName: "Urbana Clásica",
     date: "2024-07-15",
-    distance: 5.2,
-    cost: 0.78,
+    duration: 30, // 30 minutes
+    cost: 7.50,
   },
   {
     id: "rental-2",
     bikeName: "Eléctrica Veloz",
     date: "2024-07-10",
-    distance: 12.5,
-    cost: 5.0,
+    duration: 60, // 1 hour
+    cost: 30.0,
   },
   {
     id: "rental-3",
     bikeName: "Montañesa Extrema",
     date: "2024-06-28",
-    distance: 8.0,
-    cost: 2.0,
+    duration: 90, // 1.5 hours
+    cost: 22.5,
   },
   {
     id: "rental-4",
     bikeName: "Urbana Clásica",
     date: "2024-06-12",
-    distance: 3.1,
-    cost: 0.47,
+    duration: 45,
+    cost: 11.25,
   },
 ];
 

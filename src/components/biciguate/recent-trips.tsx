@@ -24,7 +24,7 @@ export function RecentTrips() {
                 </div>
                 <div className="text-right">
                     <p className="font-mono font-semibold">Q{rental.cost.toFixed(2)}</p>
-                    <p className="text-sm text-muted-foreground">{rental.distance.toFixed(1)} km</p>
+                    <p className="text-sm text-muted-foreground">{rental.duration} min</p>
                 </div>
             </CardContent>
           </Card>
