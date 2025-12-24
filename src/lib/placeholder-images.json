@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "map-guatemala-city-satellite",
-      "description": "A satellite view map of Guatemala City.",
-      "imageUrl": "https://images.unsplash.com/photo-1599949162132-230a183d211c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxndWF0ZW1hbGElMjBjaXR5JTIwc2F0ZWxsaXRlJTIwbWFwfGVufDB8fHx8MTc2NjYxMDQwNnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "guatemala city satellite"
+      "description": "A satellite view map of a fictional city.",
+      "imageUrl": "https://images.unsplash.com/photo-1573511237519-a55cf4d46144?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxjaXR5JTIwbWFwJTIwc2F0ZWxsaXRlfGVufDB8fHx8MTc2NjYwMTMyMXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "city map satellite"
     },
     {
       "id": "bike-city",
