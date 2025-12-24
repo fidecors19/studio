@@ -53,6 +53,42 @@ export const bikes: Bike[] = [
     available: true,
     type: 'standard',
   },
+  {
+    id: "bike-5",
+    name: "Urban Cruiser Pro",
+    description: "Estilo y comodidad para tus recorridos diarios.",
+    pricePerHour: 18,
+    imageId: "bike-urban-cruiser",
+    available: true,
+    type: 'standard',
+  },
+  {
+    id: "bike-6",
+    name: "Aventura Gravel",
+    description: "Explora caminos de asfalto y tierra con esta versátil bicicleta.",
+    pricePerHour: 20,
+    imageId: "bike-gravel",
+    available: true,
+    type: 'standard',
+  },
+  {
+    id: "bike-7",
+    name: "Plegable Compacta",
+    description: "La solución perfecta para combinar con transporte público.",
+    pricePerHour: 16,
+    imageId: "bike-folding",
+    available: true,
+    type: 'standard',
+  },
+  {
+    id: "bike-8",
+    name: "Tándem Dúo",
+    description: "Diversión por partida doble. ¡Ideal para paseos en pareja!",
+    pricePerHour: 25,
+    imageId: "bike-tandem",
+    available: false,
+    type: 'standard',
+  }
 ];
 
 export const rentalHistory: Rental[] = [

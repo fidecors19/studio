@@ -35,6 +35,30 @@
       "description": "User avatar placeholder.",
       "imageUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NjY1MDkwNzR8MA&ixlib=rb-4.1.0&q=80&w=1080",
       "imageHint": "person portrait"
+    },
+    {
+      "id": "bike-urban-cruiser",
+      "description": "A stylish and comfortable urban cruiser bike.",
+      "imageUrl": "https://images.unsplash.com/photo-1755365267437-00c9f771f434?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHx1cmJhbiUyMGNydWlzZXJ8ZW58MHx8fHwxNzY2NjAxMDQyfDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "urban cruiser"
+    },
+    {
+      "id": "bike-gravel",
+      "description": "A versatile gravel bike for adventure.",
+      "imageUrl": "https://images.unsplash.com/photo-1632050592133-abef905d6529?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxncmF2ZWwlMjBiaWtlfGVufDB8fHx8MTc2NjYwMTA0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gravel bike"
+    },
+    {
+      "id": "bike-folding",
+      "description": "A compact folding bike for easy transport.",
+      "imageUrl": "https://images.unsplash.com/photo-1758467614434-48c8b31f0a43?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmb2xkaW5nJTIwYmlrZXxlbnwwfHx8fDE3NjY2MDEwNDJ8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "folding bike"
+    },
+    {
+      "id": "bike-tandem",
+      "description": "A fun tandem bike for two.",
+      "imageUrl": "https://images.unsplash.com/photo-1704902629374-8e8c366e474f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHx0YW5kZW0lMjBiaWtlfGVufDB8fHx8MTc2NjYwMTA0Mnww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "tandem bike"
     }
   ]
 }
