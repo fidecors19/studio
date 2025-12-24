@@ -3,25 +3,26 @@
 import { useState } from "react";
 import type { Bike } from "@/lib/data";
 import { BikeSelector } from "@/components/biciguate/bike-selector";
-import { MapView } from "@/components/biciguate/map-view";
-import { RentalSummary } from "@/components/biciguate/rental-summary";
+import { QuickActions } from "@/components/biciguate/quick-actions";
+import { RecentTrips } from "@/components/biciguate/recent-trips";
+import { Button } from "@/components/ui/button";
+import { Bike as Bicycle } from "lucide-react";
 
 export default function Home() {
   const [selectedBike, setSelectedBike] = useState<Bike | null>(null);
 
   return (
-    <div className="container mx-auto py-8 px-4">
-      <h1 className="text-4xl font-bold text-center mb-8 font-headline">
-        Encuentra tu bicicleta ideal
-      </h1>
-      <div className="grid grid-cols-1 lg:grid-cols-5 gap-8">
-        <div className="lg:col-span-3">
-          <MapView />
-        </div>
-        <div className="lg:col-span-2 flex flex-col gap-8">
-          <BikeSelector onBikeSelect={setSelectedBike} selectedBike={selectedBike} />
-          <RentalSummary selectedBike={selectedBike} />
-        </div>
+    <div className="flex flex-col gap-8">
+      <BikeSelector onBikeSelect={setSelectedBike} selectedBike={selectedBike} />
+      <div className="container mx-auto px-4 space-y-8">
+        <QuickActions />
+        <RecentTrips />
+      </div>
+      <div className="fixed bottom-24 right-6">
+        <Button size="lg" className="rounded-full h-16 w-32 shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground text-lg">
+          <Bicycle className="mr-2 h-6 w-6" />
+          Rentar
+        </Button>
       </div>
     </div>
   );

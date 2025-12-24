@@ -4,6 +4,7 @@ export interface Bike {
   description: string;
   pricePerKm: number;
   imageId: string;
+  available: boolean;
 }
 
 export interface Rental {
@@ -18,30 +19,34 @@ export const bikes: Bike[] = [
   {
     id: "bike-1",
     name: "Urbana Clásica",
-    description: "Perfecta para recorrer la ciudad con estilo y comodidad. Ligera y fácil de manejar.",
+    description: "Perfecta para trayectos cortos en la ciudad.",
     pricePerKm: 0.15,
     imageId: "bike-city",
+    available: true,
   },
   {
     id: "bike-2",
     name: "Montañesa Extrema",
-    description: "Diseñada para los senderos más exigentes. Suspensión robusta y agarre superior.",
+    description: "Diseñada para los senderos más exigentes.",
     pricePerKm: 0.25,
     imageId: "bike-mountain",
+    available: true,
   },
   {
     id: "bike-3",
     name: "Eléctrica Veloz",
-    description: "Llega más lejos con menos esfuerzo. Ideal para distancias largas o subir cuestas.",
+    description: "Llega más lejos con menos esfuerzo.",
     pricePerKm: 0.4,
     imageId: "bike-electric",
+    available: false,
   },
   {
     id: "bike-4",
     name: "Playera Relajada",
-    description: "Disfruta de un paseo tranquilo por el parque o la ciclovía. Máxima comodidad.",
+    description: "Disfruta de un paseo tranquilo por el parque.",
     pricePerKm: 0.12,
     imageId: "bike-cruiser",
+    available: true,
   },
 ];
 
