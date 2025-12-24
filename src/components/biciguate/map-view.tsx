@@ -12,12 +12,12 @@ import {
 } from "@/components/ui/tooltip";
 
 const locations = [
-  { id: 1, name: "Parque Centenario", bikes: 5, top: "48%", left: "45%" },
-  { id: 2, name: "Mercado Central", bikes: 8, top: "55%", left: "85%" },
-  { id: 3_1, name: "Palacio Nacional", bikes: 3, top: "35%", left: "68%" },
-  { id: 4, name: "Portal del Comercio", bikes: 12, top: "68%", left: "58%" },
-  { id: 5, name: "Banco G&T", bikes: 2, top: "80%", left: "28%" },
-  { id: 6, name: "Restaurante Long Wah", bikes: 4, top: "25%", left: "40%" },
+  { id: 1, name: "Parque Central", bikes: 5, top: "45%", left: "50%" },
+  { id: 2, name: "Catedral", bikes: 8, top: "30%", left: "30%" },
+  { id: 3, name: "Mercado", bikes: 3, top: "60%", left: "75%" },
+  { id: 4, name: "Museo", bikes: 12, top: "75%", left: "40%" },
+  { id: 5, name: "Estación de Metro", bikes: 2, top: "20%", left: "65%" },
+  { id: 6, name: "Universidad", bikes: 4, top: "80%", left: "15%" },
 ];
 
 export function MapView() {

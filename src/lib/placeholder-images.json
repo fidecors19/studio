@@ -2,9 +2,9 @@
   "placeholderImages": [
     {
       "id": "map-guatemala-city-street",
-      "description": "A street map view of Guatemala City's center.",
-      "imageUrl": "https://images.unsplash.com/photo-1628493427182-3d5f4705a6f2?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxndWF0ZW1hbGElMjBjaXR5JTIwbWFwfGVufDB8fHx8MTc2NjYxNzM1Nnww&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "guatemala city map"
+      "description": "A street map view of a city.",
+      "imageUrl": "https://images.unsplash.com/photo-1569336415962-a4bd9f69cd83?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxzdHJlZXQlMjBtYXB8ZW58MHx8fHwxNzY2NjE3MzU2fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "street map"
     },
     {
       "id": "bike-city",
